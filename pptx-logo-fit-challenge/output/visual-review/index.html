@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPTX LOGO FIT — VISUAL COMPARISON</title>
+<script src="data.js"></script>
+<style>
+  :root {
+    --bg: #f4f5f7; --ink: #1d2330; --muted: #5b6474; --line: #d6dae2;
+    --panel: #fff; --accent: #4f2ca8; --ok: #0f7b4b; --bad: #b42318; --warn: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 20px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 24px 0; }
+  .tab { border: 1px solid var(--line); background: var(--panel); border-bottom: none; padding: 8px 14px; border-radius: 8px 8px 0 0; cursor: pointer; font: inherit; color: var(--muted); }
+  .tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 24px; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .group > span.label { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  button.btn, a.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 6px 10px; border-radius: 6px; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.btn:focus-visible, a.btn:focus-visible, input[type=range]:focus-visible { outline: 3px solid #9b86e6; outline-offset: 2px; }
+  #zoomLabel { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  input[type=range] { accent-color: var(--accent); }
+  main { padding: 16px 24px 32px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .panel h2 { margin: 0; padding: 10px 14px; font-size: 13px; letter-spacing: .08em; border-bottom: 1px solid var(--line); }
+  .panel h2.before { color: var(--bad); }
+  .panel h2.after { color: var(--ok); }
+  .viewport { overflow: auto; background: #e9ebf0; max-height: 72vh; }
+  .viewport img { display: block; width: 100%; height: auto; max-width: none; }
+  .meta { padding: 10px 14px 14px; font-size: 13px; border-top: 1px solid var(--line); }
+  .meta dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+  .pill.ok { background: #dcf5e8; color: var(--ok); }
+  .pill.bad { background: #fde3e0; color: var(--bad); }
+  .pill.warn { background: #fff1d6; color: var(--warn); }
+  .doc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+  .stack { position: relative; background: #e9ebf0; }
+  .stack img { display: block; width: 100%; height: auto; }
+  .stack img.top { position: absolute; inset: 0; }
+  .divider { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: translateX(-50%); pointer-events: none; }
+  .divider::after { content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; padding: 4px 6px; border-radius: 6px; font-size: 11px; white-space: nowrap; }
+  .sliderWrap { padding: 0 14px; background: var(--panel); }
+  .sliderWrap input { width: 100%; }
+  .allGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .allGrid .panel h2 { font-size: 12px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) {
+    .grid, .allGrid { grid-template-columns: 1fr; }
+    header, nav.tabs, main, .toolbar { padding-left: 14px; padding-right: 14px; }
+    .toolbar { position: static; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>PPTX LOGO FIT — VISUAL COMPARISON</h1>
+  <p>Comparación de redimensionamiento antes y después de contain.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Escenarios">
+  <button class="tab" role="tab" data-scenario="square" aria-selected="true">Square</button>
+  <button class="tab" role="tab" data-scenario="horizontal" aria-selected="false">Horizontal</button>
+  <button class="tab" role="tab" data-scenario="vertical" aria-selected="false">Vertical</button>
+  <button class="tab" role="tab" data-scenario="all" aria-selected="false">Todos</button>
+</nav>
+
+<div class="toolbar" id="toolbar">
+  <div class="group" role="group" aria-label="Modo de comparación">
+    <span class="label">Modo</span>
+    <button class="btn" data-mode="side" aria-pressed="true">Lado a lado</button>
+    <button class="btn" data-mode="overlay" aria-pressed="false">Superposición</button>
+    <button class="btn" data-mode="slider" aria-pressed="false">Deslizador</button>
+  </div>
+  <div class="group" role="group" aria-label="Zoom">
+    <span class="label">Zoom</span>
+    <button class="btn" id="zoomOut" aria-label="Alejar">−</button>
+    <span id="zoomLabel" aria-live="polite">100%</span>
+    <button class="btn" id="zoomIn" aria-label="Acercar">+</button>
+    <button class="btn" id="zoomFit">Ajustar al panel</button>
+  </div>
+  <div class="group hidden" id="overlayCtl">
+    <span class="label">Opacidad del ANTES</span>
+    <input type="range" id="opacity" min="0" max="100" value="50" aria-label="Opacidad de la capa ANTES">
+    <span id="opacityLabel">50%</span>
+  </div>
+  <div class="group" id="fullCtl">
+    <span class="label">Tamaño completo</span>
+    <a class="btn" id="fullBefore" target="_blank" rel="noopener">ANTES</a>
+    <a class="btn" id="fullAfter" target="_blank" rel="noopener">DESPUÉS</a>
+  </div>
+</div>
+
+<main id="view" aria-live="polite"></main>
+
+<script>
+(function () {
+  var D = window.REVIEW_DATA;
+  var SCEN = ['square', 'horizontal', 'vertical'];
+  var LABEL = { square: 'Square', horizontal: 'Horizontal', vertical: 'Vertical' };
+  var state = { scenario: 'square', mode: 'side', zoom: 100, opacity: 50, split: 50 };
+  var view = document.getElementById('view');
+
+  function fmtEmu(n) { return n.toLocaleString('es-ES'); }
+  function fmtPct(n) { return (Math.round(n * 100) / 100).toFixed(2) + ' %'; }
+
+  function pill(v) {
+    var cls = v.status === 'OK' ? 'ok' : (v.status === 'DEFORMADO' ? 'bad' : 'warn');
+    var txt = v.status === 'OK'
+      ? 'OK · error de proporción ' + fmtPct(v.relErrPct) + (v.centred ? ' · centrado' : ' · descentrado') + (v.inside ? ' · dentro del marco' : ' · fuera del marco')
+      : (v.status === 'DEFORMADO' ? 'DEFORMADO · error de proporción ' + fmtPct(v.relErrPct) : 'REVISAR · error ' + fmtPct(v.relErrPct));
+    return '<span class="pill ' + cls + '">' + txt + '</span>';
+  }
+
+  function metaHtml(scen, which) {
+    var s = D.scenarios[scen];
+    var side = s[which];
+    var logo = s.logo;
+    var box = side.box;
+    var boxRatio = (box.cx / box.cy).toFixed(4);
+    return '<div class="meta">' +
+      '<div class="doc">' + (which === 'baseline' ? 'output/baseline/' : 'output/') + side.file + '.pptx</div>' +
+      '<dl>' +
+      '<dt>Logo original</dt><dd>' + s.logoFile + ' · ' + logo.width + ' × ' + logo.height + ' px</dd>' +
+      '<dt>Relación del logo</dt><dd>' + logo.ratio.toFixed(4) + '</dd>' +
+      '<dt>Marco (EMU)</dt><dd>' + fmtEmu(D.frame.cx) + ' × ' + fmtEmu(D.frame.cy) + ' · relación ' + D.frameRatio.toFixed(4) + '</dd>' +
+      '<dt>Caja del logo (EMU)</dt><dd>' + fmtEmu(box.cx) + ' × ' + fmtEmu(box.cy) + ' · relación ' + boxRatio + '</dd>' +
+      '<dt>Validación</dt><dd>' + pill(side.validation) + '</dd>' +
+      '</dl></div>';
+  }
+
+  function fullLinks(scen) {
+    var s = D.scenarios[scen];
+    document.getElementById('fullBefore').href = 'render/' + s.baseline.file + '.png';
+    document.getElementById('fullAfter').href = 'render/' + s.contain.file + '.png';
+    document.getElementById('fullCtl').classList.remove('hidden');
+  }
+
+  function imgWidthStyle() { return 'width:' + state.zoom + '%'; }
+
+  function renderSide(scen) {
+    var s = D.scenarios[scen];
+    view.innerHTML =
+      '<p class="hint">Diapositiva completa. Usa Zoom o desplaza dentro de cada panel.</p>' +
+      '<div class="grid">' +
+        '<section class="panel" aria-label="Antes, baseline">' +
+          '<h2 class="before">ANTES — BASELINE</h2>' +
+          '<div class="viewport"><img alt="Baseline ' + LABEL[scen] + '" src="render/' + s.baseline.file + '.png" style="' + imgWidthStyle() + '"></div>' +
+          metaHtml(scen, 'baseline') +
+        '</section>' +
+        '<section class="panel" aria-label="Después, contain">' +
+          '<h2 class="after">DESPUÉS — CONTAIN</h2>' +
+          '<div class="viewport"><img alt="Contain ' + LABEL[scen] + '" src="render/' + s.contain.file + '.png" style="' + imgWidthStyle() + '"></div>' +
+          metaHtml(scen, 'contain') +
+        '</section>' +
+      '</div>';
+    fullLinks(scen);
+  }
+
+  function renderOverlay(scen) {
+    var s = D.scenarios[scen];
+    view.innerHTML =
+      '<p class="hint">Capa ANTES (baseline) bajo DESPUÉS (contain). Ajusta la opacidad de ANTES para ver la diferencia.</p>' +
+      '<section class="panel" aria-label="Superposición">' +
+        '<h2>SUPERPOSICIÓN — ANTES (capa) / DESPUÉS (encima)</h2>' +
+        '<div class="viewport"><div class="stack" style="width:' + state.zoom + '%">' +
+          '<img alt="Baseline ' + LABEL[scen] + '" src="render/' + s.baseline.file + '.png">' +
+          '<img class="top" id="ovTop" alt="Contain ' + LABEL[scen] + '" src="render/' + s.contain.file + '.png" style="opacity:' + (state.opacity / 100) + '">' +
+        '</div></div>' +
+        '<div class="meta"><dl>' +
+          '<dt>ANTES</dt><dd class="doc">output/baseline/' + s.baseline.file + '.pptx · ' + s.baseline.validation.status + '</dd>' +
+          '<dt>DESPUÉS</dt><dd class="doc">output/' + s.contain.file + '.pptx · ' + s.contain.validation.status + '</dd>' +
+        '</dl></div>' +
+      '</section>';
+    fullLinks(scen);
+  }
+
+  function renderSlider(scen) {
+    var s = D.scenarios[scen];
+    view.innerHTML =
+      '<p class="hint">Arrastra el deslizador: a la izquierda ANTES, a la derecha DESPUÉS.</p>' +
+      '<section class="panel" aria-label="Deslizador antes y después">' +
+        '<h2>DESLIZADOR — ANTES ◀ ▶ DESPUÉS</h2>' +
+        '<div class="viewport"><div class="stack" id="slStack" style="width:' + state.zoom + '%">' +
+          '<img alt="Baseline ' + LABEL[scen] + '" src="render/' + s.baseline.file + '.png">' +
+          '<img class="top" id="slTop" alt="Contain ' + LABEL[scen] + '" src="render/' + s.contain.file + '.png" style="clip-path: inset(0 0 0 ' + state.split + '%)">' +
+          '<div class="divider" id="slDiv" style="left:' + state.split + '%"></div>' +
+        '</div></div>' +
+        '<div class="sliderWrap"><input type="range" id="split" min="0" max="100" value="' + state.split + '" aria-label="Posición del divisor antes/después"></div>' +
+        '<div class="meta"><dl>' +
+          '<dt>ANTES</dt><dd class="doc">output/baseline/' + s.baseline.file + '.pptx · ' + s.baseline.validation.status + '</dd>' +
+          '<dt>DESPUÉS</dt><dd class="doc">output/' + s.contain.file + '.pptx · ' + s.contain.validation.status + '</dd>' +
+        '</dl></div>' +
+      '</section>';
+    fullLinks(scen);
+    document.getElementById('split').addEventListener('input', function (e) {
+      state.split = +e.target.value;
+      document.getElementById('slTop').style.clipPath = 'inset(0 0 0 ' + state.split + '%)';
+      document.getElementById('slDiv').style.left = state.split + '%';
+    });
+  }
+
+  function renderAll() {
+    var cards = '';
+    SCEN.forEach(function (scen) {
+      var s = D.scenarios[scen];
+      cards +=
+        '<section class="panel" aria-label="' + LABEL[scen] + ' antes">' +
+          '<h2 class="before">' + LABEL[scen] + ' · ANTES — BASELINE</h2>' +
+          '<div class="viewport"><img alt="Baseline ' + LABEL[scen] + '" src="render/' + s.baseline.file + '.png" style="' + imgWidthStyle() + '"></div>' +
+          metaHtml(scen, 'baseline') +
+        '</section>' +
+        '<section class="panel" aria-label="' + LABEL[scen] + ' después">' +
+          '<h2 class="after">' + LABEL[scen] + ' · DESPUÉS — CONTAIN</h2>' +
+          '<div class="viewport"><img alt="Contain ' + LABEL[scen] + '" src="render/' + s.contain.file + '.png" style="' + imgWidthStyle() + '"></div>' +
+          metaHtml(scen, 'contain') +
+        '</section>';
+    });
+    view.innerHTML = '<p class="hint">Los tres escenarios, antes y después.</p><div class="allGrid">' + cards + '</div>';
+    document.getElementById('fullCtl').classList.add('hidden');
+  }
+
+  function render() {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.scenario === state.scenario));
+    });
+    document.querySelectorAll('[data-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
+    });
+    document.getElementById('overlayCtl').classList.toggle('hidden', state.mode !== 'overlay');
+    document.getElementById('zoomLabel').textContent = state.zoom + '%';
+
+    if (state.scenario === 'all') return renderAll();
+    if (state.mode === 'overlay') return renderOverlay(state.scenario);
+    if (state.mode === 'slider') return renderSlider(state.scenario);
+    return renderSide(state.scenario);
+  }
+
+  function setScenario(s) { state.scenario = s; location.hash = s; render(); }
+  function setZoom(z) { state.zoom = Math.max(50, Math.min(300, z)); render(); }
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { setScenario(t.dataset.scenario); });
+  });
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { state.mode = b.dataset.mode; render(); });
+  });
+  document.getElementById('zoomIn').addEventListener('click', function () { setZoom(state.zoom + 25); });
+  document.getElementById('zoomOut').addEventListener('click', function () { setZoom(state.zoom - 25); });
+  document.getElementById('zoomFit').addEventListener('click', function () { setZoom(100); });
+  document.getElementById('opacity').addEventListener('input', function (e) {
+    state.opacity = +e.target.value;
+    document.getElementById('opacityLabel').textContent = state.opacity + '%';
+    var top = document.getElementById('ovTop');
+    if (top) top.style.opacity = state.opacity / 100;
+  });
+
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'all' || SCEN.indexOf(hash) !== -1) state.scenario = hash;
+  render();
+})();
+</script>
+</body>
+</html>
