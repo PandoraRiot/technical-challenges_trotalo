@@ -5,10 +5,12 @@
   "description": "Standalone technical challenge: PPTX logo replacement without deformation",
   "type": "commonjs",
   "scripts": {
+    "test": "node --test test/*.test.js",
     "replace": "node scripts/replace-logo.js",
     "replace:demo": "node scripts/replace-logo.js --logo assets/logos/h_rectangle.png"
   },
   "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
     "jszip": "^3.10.1"
   }
 }
