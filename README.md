@@ -2,19 +2,30 @@
 
 Ejercicios técnicos independientes. Cada reto vive en su propia carpeta.
 
-| Reto | Carpeta | Estado en esta rama |
+| Reto | Carpeta | Estado |
 |---|---|---|
-| Ajuste de logo en PPTX sin deformación (*contain*) | [`pptx-logo-fit-challenge/`](pptx-logo-fit-challenge/) | Resuelto (esta rama) |
+| Ajuste de logo en PPTX sin deformación (*contain*) | [`pptx-logo-fit-challenge/`](pptx-logo-fit-challenge/) | Resuelto · rama `fix/pptx-logo-contain` |
 
 ---
 
 ## Reto: ajuste de logo en PPTX (`pptx-logo-fit-challenge`)
 
-### Ramas y revisión
+### Estado y ramas
 
+- **Resuelto por:** Erika Alexandra García Barrios, **30 de noviembre de 2026**.
 - **Rama con la solución:** `fix/pptx-logo-contain`
 - **Pull request:** [#1, *Fit PPTX logo into placeholder frame with contain*](https://github.com/PandoraRiot/technical-challenges_trotalo/pull/1), abierto contra `main`.
 - **`main`:** contiene solo la versión original del reto. La solución **no está fusionada**; para verla hay que cambiar a la rama `fix/pptx-logo-contain`.
+
+### Tiempo de resolución
+
+- **Aproximadamente 40 minutos de trabajo activo** (de 13:38 a 14:17, hora local), según las marcas de tiempo de la conversación con Claude.
+- Antes de esa hora, de 13:17 a 13:38, hubo preguntas de preparación: exportar la conversación y clonar el repositorio.
+
+### Conversaciones de resolución
+
+- **Claude Code:** [`pptx-logo-fit-challenge/docs/CONVERSACION.md`](pptx-logo-fit-challenge/docs/CONVERSACION.md) — transcripción completa de la sesión (12 turnos).
+- **ChatGPT:** [conversación de resolución de problemas](https://chatgpt.com/share/6b0dd0ae-716c-83e9-b5a9-63286d23ce2d).
 
 ### El problema
 
@@ -86,7 +97,8 @@ Requisitos: Node.js 18 o superior.
 
 ### Documentación de la sesión
 
-- [`pptx-logo-fit-challenge/SOLUTION.md`](pptx-logo-fit-challenge/SOLUTION.md): diagnóstico, alternativas, implementación y pruebas.
-- [`pptx-logo-fit-challenge/docs/RESUMEN_SESION.md`](pptx-logo-fit-challenge/docs/RESUMEN_SESION.md): resumen de qué se hizo y en qué orden.
-- [`pptx-logo-fit-challenge/docs/CONVERSACION.md`](pptx-logo-fit-challenge/docs/CONVERSACION.md): transcripción completa de la sesión.
-- [`pptx-logo-fit-challenge/output/visual-review/VISUAL_REVIEW.md`](pptx-logo-fit-challenge/output/visual-review/VISUAL_REVIEW.md): revisión visual.
+- [`SOLUTION.md`](pptx-logo-fit-challenge/SOLUTION.md): diagnóstico, alternativas, implementación y pruebas.
+- [`docs/RESUMEN_SESION.md`](pptx-logo-fit-challenge/docs/RESUMEN_SESION.md): resumen de qué se hizo y en qué orden.
+- [`docs/CONVERSACION.md`](pptx-logo-fit-challenge/docs/CONVERSACION.md): transcripción completa de la sesión con Claude Code.
+- [Conversación de ChatGPT](https://chatgpt.com/share/6b0dd0ae-716c-83e9-b5a9-63286d23ce2d): resolución de problemas.
+- [`output/visual-review/VISUAL_REVIEW.md`](pptx-logo-fit-challenge/output/visual-review/VISUAL_REVIEW.md): revisión visual.
