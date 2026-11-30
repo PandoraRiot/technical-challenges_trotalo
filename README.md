@@ -66,7 +66,7 @@ Visor comparativo interactivo: [`output/visual-review/index.html`](pptx-logo-fit
 
 ### Limitaciones
 
-- **No verificado en PowerPoint.** Solo se probó con LibreOffice.
+- **No verificado en PowerPoint.** Solo se probó con LibreOffice (Tengo Kali Linux, por lo que no tengo como validarlo en el momento) 
 - **Solo PNG.** Los recortes, rotaciones y mosaicos se rechazan con error claro.
 - **No es idempotente sobre su propia salida.** El CLI siempre parte de la plantilla original.
 - **No probado con Carbone** y la etiqueta `imageFit(contain)`.
