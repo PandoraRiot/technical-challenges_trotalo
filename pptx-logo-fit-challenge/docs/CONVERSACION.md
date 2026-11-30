@@ -27,7 +27,7 @@ Un markdown, pero al final. Quiero que clones este repo: https://github.com/Pand
 
 ↳ **Bash** — description: `Check if target folder exists and list Descargas`
 
-> Resultado: 02.-Manual-de-ense-anza-de-supervivencia.-Tomo-I-autor-Eventos-Target (págs. 1-9).mp3 ⏎ 12.docx ⏎ 1-Arduino-desde-Cero.pdf ⏎ 2-Programacion-para-Arduino.pdf ⏎ 3-Proyectos-con-Sensores.pdf ⏎ 4-Robotica-Basica.pdf ⏎ 5-Proyectos-Avanzados.pdf ⏎ ANEXOS_1098719350.pdf ⏎ apis ⏎ Aplicaciones ⏎ ARTICULOS DE ORGANIZACION R&S.pdf ⏎ Auditoría crítica de modelo de deep learning para cáncer de mama - Claude_files ⏎ Autorización para  […]
+> Resultado: 02.-12.docx ⏎ 1-Arduino-desde-Cero.pdf ⏎ 2-Programacion-para-Arduino.pdf ⏎ 3-Proyectos-con-Sensores.pdf ⏎ 4-Robotica-Basica.pdf ⏎ 5-Proyectos-Avanzados.pdf ⏎ ANEXOS_1098719350.pdf ⏎ apis ⏎ Aplicaciones ⏎ ARTICULOS DE ORGANIZACION R&S.pdf ⏎ Auditoría crítica de modelo de deep learning para cáncer de mama - Claude_files ⏎ Autorización para  […]
 
 ### Asistente
 
